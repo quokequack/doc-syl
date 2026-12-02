@@ -39,7 +39,7 @@ const config = {
     colorMode: {defaultMode: 'light', respectPrefersColorScheme: true},
     navbar: {
       title: 'Syl',
-      logo: {alt: 'Símbolo da documentação Syl', src: 'img/syl-mark.svg'},
+      logo: {alt: 'Syl — esfera de luz azul e branca', src: 'img/syl-mark.svg'},
       items: [
         {type: 'docSidebar', sidebarId: 'tutorialSidebar', position: 'left', label: 'Documentação'},
         {to: '/blog', label: 'Novidades', position: 'left'},
