@@ -1,158 +1,76 @@
 // @ts-check
-// `@type` JSDoc annotations allow editor autocompletion and type checking
-// (when paired with `@ts-check`).
-// There are various equivalent ways to declare your Docusaurus config.
-// See: https://docusaurus.io/docs/api/docusaurus-config
-
 import {themes as prismThemes} from 'prism-react-renderer';
-
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'My Site',
-  tagline: 'Dinosaurs are cool',
-  favicon: 'img/favicon.ico',
-
-  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
-  future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
-  },
-
-  // Set the production url of your site here
-  url: 'https://your-docusaurus-site.example.com',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
-
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'facebook', // Usually your GitHub org/user name.
-  projectName: 'docusaurus', // Usually your repo name.
-
+  title: 'Syl',
+  tagline: 'Planejamento, implementação e revisão no terminal.',
+  favicon: 'img/syl-mark.svg',
+  url: 'https://quokequack.github.io',
+  baseUrl: '/doc-syl/',
+  organizationName: 'quokequack',
+  projectName: 'doc-syl',
+  trailingSlash: false,
   onBrokenLinks: 'throw',
-
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
-  },
-
+  i18n: {defaultLocale: 'pt-BR', locales: ['pt-BR']},
+  markdown: {mermaid: true, hooks: {onBrokenMarkdownLinks: 'throw'}},
+  themes: ['@docusaurus/theme-mermaid'],
   presets: [
-    [
-      'classic',
-      /** @type {import('@docusaurus/preset-classic').Options} */
-      ({
-        docs: {
-          sidebarPath: './sidebars.js',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-        },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
-        theme: {
-          customCss: './src/css/custom.css',
-        },
-      }),
-    ],
+    ['classic', {
+      docs: {
+        sidebarPath: './sidebars.js',
+        editUrl: 'https://github.com/quokequack/doc-syl/tree/main/',
+      },
+      blog: {
+        blogTitle: 'Novidades da documentação',
+        blogDescription: 'Atualizações dos guias e referências da Syl em português.',
+        showReadingTime: true,
+        editUrl: 'https://github.com/quokequack/doc-syl/tree/main/',
+        feedOptions: {type: ['rss', 'atom'], xslt: true},
+        onInlineTags: 'throw',
+        onInlineAuthors: 'throw',
+        onUntruncatedBlogPosts: 'throw',
+      },
+      theme: {customCss: './src/css/custom.css'},
+    }],
   ],
-
-  themeConfig:
-    /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
-    ({
-      // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
-      colorMode: {
-        respectPrefersColorScheme: true,
-      },
-      navbar: {
-        title: 'My Site',
-        logo: {
-          alt: 'My Site Logo',
-          src: 'img/logo.svg',
-        },
-        items: [
-          {
-            type: 'docSidebar',
-            sidebarId: 'tutorialSidebar',
-            position: 'left',
-            label: 'Tutorial',
-          },
-          {to: '/blog', label: 'Blog', position: 'left'},
-          {
-            href: 'https://github.com/facebook/docusaurus',
-            label: 'GitHub',
-            position: 'right',
-          },
-        ],
-      },
-      footer: {
-        style: 'dark',
-        links: [
-          {
-            title: 'Docs',
-            items: [
-              {
-                label: 'Tutorial',
-                to: '/docs/intro',
-              },
-            ],
-          },
-          {
-            title: 'Community',
-            items: [
-              {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-              },
-              {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
-              },
-              {
-                label: 'X',
-                href: 'https://x.com/docusaurus',
-              },
-            ],
-          },
-          {
-            title: 'More',
-            items: [
-              {
-                label: 'Blog',
-                to: '/blog',
-              },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
-              },
-            ],
-          },
-        ],
-        copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
-      },
-      prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
-      },
-    }),
+  themeConfig: {
+    image: 'img/syl-social.svg',
+    colorMode: {defaultMode: 'light', respectPrefersColorScheme: true},
+    navbar: {
+      title: 'Syl',
+      logo: {alt: 'Símbolo da documentação Syl', src: 'img/syl-mark.svg'},
+      items: [
+        {type: 'docSidebar', sidebarId: 'tutorialSidebar', position: 'left', label: 'Documentação'},
+        {to: '/blog', label: 'Novidades', position: 'left'},
+        {to: '/sobre', label: 'Sobre', position: 'left'},
+        {href: 'https://github.com/igorrochap/syl', label: 'GitHub da Syl', position: 'right'},
+      ],
+    },
+    footer: {
+      style: 'light',
+      links: [
+        {title: 'Aprender', items: [
+          {label: 'Instalação', to: '/docs/guia-do-usuario/instalacao'},
+          {label: 'Primeiros passos', to: '/docs/guia-do-usuario/primeiros-passos'},
+        ]},
+        {title: 'Consultar', items: [
+          {label: 'Arquitetura', to: '/docs/arquitetura/visao-geral'},
+          {label: 'Comandos', to: '/docs/guia-do-usuario/comandos'},
+        ]},
+        {title: 'Projeto', items: [
+          {label: 'Código da Syl', href: 'https://github.com/igorrochap/syl'},
+          {label: 'Código da documentação', href: 'https://github.com/quokequack/doc-syl'},
+        ]},
+      ],
+      copyright: `© ${new Date().getFullYear()} Maria Luisa Alaquoke e Igor Rocha Pereira — IFAL. Feito com Docusaurus.`,
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.dracula,
+      additionalLanguages: ['bash', 'powershell', 'toml', 'go'],
+    },
+  },
 };
 
 export default config;

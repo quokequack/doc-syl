@@ -1,63 +1,43 @@
-import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
-const FeatureList = [
+const features = [
   {
-    title: 'Easy to Use',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
-    description: (
-      <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
-      </>
-    ),
+    number: '01',
+    role: 'plan',
+    title: 'Planeje com contexto.',
+    description: 'Defina o escopo em uma sessão interativa e produza tickets no Tracker escolhido para o projeto.',
+    to: '/docs/guia-do-usuario/comandos#planejar',
   },
   {
-    title: 'Focus on What Matters',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
-    description: (
-      <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
-      </>
-    ),
+    number: '02',
+    role: 'implement',
+    title: 'Implemente por issue.',
+    description: 'Acione o Harness configurado e execute os Gates do projeto antes de enviar as mudanças à revisão.',
+    to: '/docs/guia-do-usuario/comandos#implementar',
   },
   {
-    title: 'Powered by React',
-    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
-    description: (
-      <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
-      </>
-    ),
+    number: '03',
+    role: 'review',
+    title: 'Revise e acompanhe.',
+    description: 'Use o Verdict e os findings para orientar correções. Consulte os registros de cada Run e o consumo de tokens.',
+    to: '/docs/arquitetura/fluxo-de-execucao',
   },
 ];
 
-function Feature({Svg, title, description}) {
-  return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
-      </div>
-    </div>
-  );
-}
-
 export default function HomepageFeatures() {
   return (
-    <section className={styles.features}>
-      <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
-          ))}
-        </div>
+    <section className={styles.features} aria-label="Os três Roles da Syl">
+      <div className={`container ${styles.grid}`}>
+        {features.map(({number, role, title, description, to}) => (
+          <article key={role} className={styles.feature}>
+            <div className={styles.role}><span className={styles.number} aria-hidden="true">{number}</span><code>{role}</code></div>
+            <Heading as="h2">{title}</Heading>
+            <p>{description}</p>
+            <Link to={to}>Explorar {role} <span aria-hidden="true">→</span></Link>
+          </article>
+        ))}
       </div>
     </section>
   );

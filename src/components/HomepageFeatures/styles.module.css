@@ -1,11 +1,17 @@
-.features {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
-}
-
-.featureSvg {
-  height: 200px;
-  width: 200px;
+.features { border-top: 1px solid var(--ifm-color-emphasis-300); border-bottom: 1px solid var(--ifm-color-emphasis-300); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.feature { padding: 2rem; border-right: 1px solid var(--ifm-color-emphasis-300); }
+.feature:first-child { padding-left: 0; }
+.feature:last-child { border-right: 0; }
+.role { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+.number { color: var(--ifm-color-primary); font-size: 3.5rem; font-weight: 500; line-height: 1; letter-spacing: -0.06em; }
+.role code { background: transparent; border: 0; font-size: 0.9rem; }
+.feature h2 { font-size: 1.5rem; letter-spacing: -0.03em; }
+.feature p { color: var(--ifm-color-emphasis-700); }
+.feature a { font-weight: 600; }
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  .feature, .feature:first-child { padding: 2rem 0; border-right: 0; border-bottom: 1px solid var(--ifm-color-emphasis-300); }
+  .feature:last-child { border-bottom: 0; }
+  .role { margin-bottom: 1rem; }
 }

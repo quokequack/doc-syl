@@ -1,0 +1,97 @@
+---
+sidebar_position: 1
+title: Instalação
+description: Instale a Syl no Linux ou macOS, ou use Linux pelo WSL no Windows.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+## Pré-requisitos
+
+- Git disponível no terminal e um repositório para o projeto que receberá a Syl.
+- Pelo menos um Harness suportado, Claude Code ou Codex, instalado, autenticado e com um modelo acessível na sua conta.
+- `gh` autenticado se usar Tracker GitHub, ou `glab` autenticado se usar Tracker GitLab.
+- Go 1.23 ou superior somente para compilar a Syl a partir do código-fonte.
+
+O instalador de binários atende Linux e macOS, nas arquiteturas amd64 e arm64. No Windows, use um ambiente Linux no WSL; o instalador não fornece um binário Windows nativo.
+
+## Instalar por sistema operacional
+
+<Tabs groupId="sistema-operacional">
+  <TabItem value="linux" label="Linux" default>
+
+Em um terminal Linux, baixe o instalador para poder inspecioná-lo antes de executar:
+
+```bash title="Terminal Linux" {3}
+curl -fsSL https://raw.githubusercontent.com/igorrochap/syl/main/scripts/install.sh -o /tmp/syl-install.sh
+less /tmp/syl-install.sh
+sh /tmp/syl-install.sh
+export PATH="$HOME/.local/bin:$PATH"
+syl version
+```
+
+  </TabItem>
+  <TabItem value="macos" label="macOS">
+
+Use o Terminal com `curl` e Git disponíveis:
+
+```bash title="Terminal macOS"
+curl -fsSL https://raw.githubusercontent.com/igorrochap/syl/main/scripts/install.sh -o /tmp/syl-install.sh
+less /tmp/syl-install.sh
+sh /tmp/syl-install.sh
+export PATH="$HOME/.local/bin:$PATH"
+syl version
+```
+
+  </TabItem>
+  <TabItem value="windows" label="Windows com WSL">
+
+Abra a distribuição Linux no WSL e execute os comandos abaixo **dentro dela**. Instale também Git e o Harness nesse mesmo ambiente.
+
+```bash title="Terminal Linux no WSL"
+curl -fsSL https://raw.githubusercontent.com/igorrochap/syl/main/scripts/install.sh -o /tmp/syl-install.sh
+less /tmp/syl-install.sh
+sh /tmp/syl-install.sh
+export PATH="$HOME/.local/bin:$PATH"
+syl version
+```
+
+O caminho pelo WSL usa o binário Linux. Não execute esse instalador diretamente no PowerShell ou no Git Bash como se fosse um instalador Windows.
+
+  </TabItem>
+</Tabs>
+
+O destino padrão é `~/.local/bin`. O instalador verifica o checksum do arquivo da release. O comando `export` ajusta o `PATH` apenas no terminal atual; acrescente essa linha ao arquivo de inicialização do shell, como `~/.bashrc` ou `~/.zshrc`, para persistir o ajuste.
+
+:::tip[Outro diretório]
+Use `sh /tmp/syl-install.sh --dir /caminho/gravavel/bin` para escolher um destino. Inclua o diretório escolhido no `PATH`.
+:::
+
+## Compilar a partir do código-fonte
+
+Em Linux ou macOS, com Go 1.23 ou superior:
+
+```bash title="Compilar a Syl"
+git clone https://github.com/igorrochap/syl.git
+cd syl
+go build -o syl ./cmd/syl
+./syl --help
+```
+
+Esse comando cria o binário no diretório atual; ele não o adiciona ao `PATH`. Use `./syl` nesse diretório ou copie o binário para um diretório já presente no `PATH`.
+
+## Conferir e atualizar
+
+```bash title="Verificar a instalação"
+syl version
+syl --help
+```
+
+Para atualizar um binário instalado, execute `syl update`. A atualização verifica o checksum e preserva o binário existente se o download ou a validação falhar.
+
+:::note[Dependências do site]
+Node.js e npm são necessários para desenvolver este site Docusaurus. Eles não são requisitos do binário da Syl; cada projeto automatizado pode ter suas próprias dependências.
+:::
+
+Continue em [Primeiros passos](./primeiros-passos.md). Se o terminal não encontrar o comando, consulte [Solução de problemas](./solucao-de-problemas.md).

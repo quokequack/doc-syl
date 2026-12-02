@@ -1,0 +1,8 @@
+{
+  "label": "Guia do usuário",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Instale a Syl, configure o projeto e execute o fluxo de desenvolvimento."
+  }
+}
