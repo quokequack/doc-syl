@@ -1,0 +1,26 @@
+{
+  "title": {
+    "message": "Syl",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Syl’s blue and white sphere",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Documentação": {
+    "message": "Docs",
+    "description": "Navbar item with label Documentação"
+  },
+  "item.label.Novidades": {
+    "message": "Updates",
+    "description": "Navbar item with label Novidades"
+  },
+  "item.label.Sobre": {
+    "message": "About",
+    "description": "Navbar item with label Sobre"
+  },
+  "item.label.GitHub da Syl": {
+    "message": "Syl on GitHub",
+    "description": "Navbar item with label GitHub da Syl"
+  }
+}

@@ -1,5 +1,6 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
+import baseUrl from './scripts/site-base-url.cjs';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -7,12 +8,20 @@ const config = {
   tagline: 'Planejamento, implementação e revisão no terminal.',
   favicon: 'img/syl-mark.svg',
   url: 'https://quokequack.github.io',
-  baseUrl: '/doc-syl/',
+  baseUrl,
   organizationName: 'quokequack',
   projectName: 'doc-syl',
   trailingSlash: false,
   onBrokenLinks: 'throw',
-  i18n: {defaultLocale: 'pt-BR', locales: ['pt-BR']},
+  i18n: {
+    defaultLocale: 'pt-BR',
+    locales: ['pt-BR', 'en'],
+    localeConfigs: {
+      'pt-BR': {label: 'Português (Brasil)'},
+      en: {label: 'English'},
+    },
+  },
+  scripts: [{src: `${baseUrl}locale-preference.js`, defer: true}],
   markdown: {mermaid: true, hooks: {onBrokenMarkdownLinks: 'throw'}},
   themes: ['@docusaurus/theme-mermaid'],
   presets: [
@@ -20,12 +29,14 @@ const config = {
       docs: {
         sidebarPath: './sidebars.js',
         editUrl: 'https://github.com/quokequack/doc-syl/tree/main/',
+        editLocalizedFiles: true,
       },
       blog: {
         blogTitle: 'Novidades da documentação',
         blogDescription: 'Atualizações dos guias e referências da Syl em português.',
         showReadingTime: true,
         editUrl: 'https://github.com/quokequack/doc-syl/tree/main/',
+        editLocalizedFiles: true,
         feedOptions: {type: ['rss', 'atom'], xslt: true},
         onInlineTags: 'throw',
         onInlineAuthors: 'throw',
@@ -44,6 +55,7 @@ const config = {
         {type: 'docSidebar', sidebarId: 'tutorialSidebar', position: 'left', label: 'Documentação'},
         {to: '/blog', label: 'Novidades', position: 'left'},
         {to: '/sobre', label: 'Sobre', position: 'left'},
+        {type: 'localeDropdown', position: 'right', queryString: '?setLocale=1'},
         {href: 'https://github.com/igorrochap/syl', label: 'GitHub da Syl', position: 'right'},
       ],
     },
@@ -63,7 +75,7 @@ const config = {
           {label: 'Código da documentação', href: 'https://github.com/quokequack/doc-syl'},
         ]},
       ],
-      copyright: `© ${new Date().getFullYear()} Maria Luisa Alaquoke e Igor Rocha Pereira — IFAL. Feito com Docusaurus.`,
+      copyright: `© ${new Date().getFullYear()} Maria Luisa Alaquoke &amp; Igor Rocha Pereira · IFAL · Docusaurus`,
     },
     prism: {
       theme: prismThemes.github,

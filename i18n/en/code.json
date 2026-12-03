@@ -1,0 +1,98 @@
+{
+  "home.title": {
+    "message": "Documentation"
+  },
+  "home.metaDescription": {
+    "message": "Learn to use Syl to coordinate planning, implementation, and review with Claude Code and Codex."
+  },
+  "home.label": {
+    "message": "Syl documentation"
+  },
+  "home.heading.start": {
+    "message": "From ticket"
+  },
+  "home.heading.end": {
+    "message": "to review."
+  },
+  "home.tagline": {
+    "message": "Plan, implement, and review in the terminal."
+  },
+  "home.description": {
+    "message": "Coordinate Claude Code and Codex through three Roles, project Gates, and records for every Run."
+  },
+  "home.readDocs": {
+    "message": "Read the docs"
+  },
+  "home.install": {
+    "message": "Install Syl"
+  },
+  "home.example.label": {
+    "message": "Example Syl commands"
+  },
+  "home.example.title": {
+    "message": "A terminal workflow"
+  },
+  "home.example.prompt": {
+    "message": "Add CSV export"
+  },
+  "home.example.note": {
+    "message": "42 is an example ticket number from your Tracker."
+  },
+  "home.example.harnesses": {
+    "message": "Supported Harnesses"
+  },
+  "home.paths.heading.start": {
+    "message": "Choose your"
+  },
+  "home.paths.heading.end": {
+    "message": "next step."
+  },
+  "home.paths.description": {
+    "message": "Find the right guide for your first Run or go deeper into the architecture."
+  },
+  "home.paths.firstRun.title": {
+    "message": "Run your first workflow"
+  },
+  "home.paths.firstRun.description": {
+    "message": "Initialize a project and work on an issue."
+  },
+  "home.paths.config.title": {
+    "message": "Configure Roles and Trackers"
+  },
+  "home.paths.config.description": {
+    "message": "Set Harnesses, models, and limits."
+  },
+  "home.paths.architecture.title": {
+    "message": "Understand the architecture"
+  },
+  "home.paths.architecture.description": {
+    "message": "Explore Syl’s internal components."
+  },
+  "home.roles.plan.title": {
+    "message": "Plan with context."
+  },
+  "home.roles.plan.description": {
+    "message": "Define scope in an interactive session and create tickets in your project’s Tracker."
+  },
+  "home.roles.implement.title": {
+    "message": "Implement an issue."
+  },
+  "home.roles.implement.description": {
+    "message": "Run the configured Harness and check changes against the project’s Gates before review."
+  },
+  "home.roles.review.title": {
+    "message": "Review and track."
+  },
+  "home.roles.review.description": {
+    "message": "Use the Verdict and findings to guide fixes. Check the records and token usage for each Run."
+  },
+  "home.roles.heading": {
+    "message": "Three Roles in one workflow."
+  },
+  "home.roles.description": {
+    "message": "Plan with context, check changes with Gates, and use review findings to improve them."
+  },
+  "home.roles.explore": {
+    "message": "Explore {role}"
+  }
+}

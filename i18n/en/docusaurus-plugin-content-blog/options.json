@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Documentation updates",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Updates to the Syl guides and reference material.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Recent posts",
+    "description": "The label for the left sidebar"
+  }
+}

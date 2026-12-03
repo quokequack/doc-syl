@@ -1,6 +1,6 @@
 # Documentação da Syl
 
-Site em português sobre a [Syl](https://github.com/igorrochap/syl), uma CLI que coordena os Roles `plan`, `implement` e `review` com Harnesses como Claude Code e Codex. Desenvolvido por **Maria Luisa Alaquoke e Igor Rocha Pereira**, na atividade prática **Doc as Code — IFAL**.
+Site em português do Brasil e inglês sobre a [Syl](https://github.com/igorrochap/syl), uma CLI que coordena os Roles `plan`, `implement` e `review` com Harnesses como Claude Code e Codex. Desenvolvido por **Maria Luisa Alaquoke e Igor Rocha Pereira**, na atividade prática **Doc as Code — IFAL**.
 
 - Repositório da documentação: https://github.com/quokequack/doc-syl
 - Endereço configurado para publicação: https://quokequack.github.io/doc-syl/
@@ -17,7 +17,9 @@ npm ci
 npm run start -- --no-open
 ```
 
-Acesse http://localhost:3000/doc-syl/. O servidor acompanha os arquivos e atualiza o conteúdo quando você salva.
+Acesse http://localhost:3000/doc-syl/. O comando gera os dois idiomas e os serve no mesmo endereço, com troca de idioma e preferência salva. Execute o comando novamente para pré-visualizar alterações nos arquivos.
+
+Para editar com recarga automática, use `npm run dev -- --no-open` em português ou `npm run dev -- --locale en --no-open` em inglês. O servidor de edição carrega um idioma por vez.
 
 ## Validar a produção
 
@@ -30,6 +32,8 @@ O build gera `build/` e falha em links internos ou referências Markdown quebrad
 
 Confira no navegador a página inicial, as categorias, a troca das abas de instalação, os dois diagramas Mermaid, os destaques, o blog e a página Sobre. Verifique também o menu móvel, o modo escuro e o destino de “Editar esta página”.
 
+No build de produção, `/doc-syl/` serve português e `/doc-syl/en/` serve inglês. Ao abrir uma página sem prefixo de idioma, o site usa a preferência salva no menu ou o primeiro idioma compatível na lista do navegador. O português do Brasil é a alternativa quando nenhum idioma da lista é compatível. Links que já começam com `/doc-syl/en/` abrem em inglês.
+
 ## Organização
 
 ```text
@@ -41,6 +45,7 @@ docs/
   arquitetura/                    # Componentes, dados e fluxo de execução
   glossario.md
   fontes.md                       # Revisão e fontes primárias
+i18n/en/                          # Páginas, blog e textos da interface em inglês
 src/
   components/HomepageFeatures/    # Os três Roles na página inicial
   css/custom.css                  # Paleta e estilos
@@ -96,5 +101,7 @@ Proposta de reflexão para a dupla revisar e adaptar à própria experiência (s
 ## Atualizar o conteúdo
 
 Use front matter com título, descrição e posição. Para links entre documentos, prefira caminhos relativos para os arquivos `.md` e `.mdx`. Mantenha os termos do glossário e indique exemplos fictícios como exemplos. Consulte o código e os ADRs ao alterar instruções; atualize a revisão em `docs/fontes.md` quando necessário.
+
+Atualize a página correspondente em `i18n/en/` quando editar o conteúdo em português. Use os mesmos nomes de arquivo, slugs e IDs de seção nos dois idiomas para preservar os links ao trocar de idioma. Para extrair novos textos da interface, execute `npm run write-translations -- --locale en` e traduza as novas entradas nos catálogos JSON.
 
 Antes de integrar uma mudança, execute `npm run build`. Combine com o colega a divisão de arquivos e revise o diff antes de enviar seus commits. Um gerador estático transforma esse conteúdo em HTML, CSS e JavaScript distribuíveis sem exigir um backend de aplicação para servir os guias.

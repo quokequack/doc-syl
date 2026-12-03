@@ -1,0 +1,22 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Guia do usuário": {
+    "message": "User guide",
+    "description": "The label for category 'Guia do usuário' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guia do usuário.link.generated-index.description": {
+    "message": "Install Syl, configure your project, and run the development workflow.",
+    "description": "The generated-index page description for category 'Guia do usuário' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Arquitetura": {
+    "message": "Architecture",
+    "description": "The label for category 'Arquitetura' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Arquitetura.link.generated-index.description": {
+    "message": "Syl’s components, execution flow, and stored data.",
+    "description": "The generated-index page description for category 'Arquitetura' in sidebar 'tutorialSidebar'"
+  }
+}

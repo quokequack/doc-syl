@@ -1,0 +1,9 @@
+lancamento:
+  label: Release
+  permalink: /lancamento
+  description: New editions of the Syl documentation.
+
+documentacao:
+  label: Documentation
+  permalink: /documentacao
+  description: Syl guides and reference material.
